@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/icons.php';
 $u = require_role('admin');
 
 $s = db()->query(
@@ -20,6 +21,24 @@ $lowStock = db()->query('SELECT name, stock FROM rewards WHERE is_active = 1 AND
 $codesTotal = (int)$s['codes_total'];
 $inBalances = (int)$s['pts_earned'] - (int)$s['pts_redeemed'];
 
+// Claims per day for the last 7 days. The calendar comes from the database clock,
+// so the day buckets always match the dates stored in claimed_at.
+$today = (string)db()->query('SELECT CURDATE()')->fetchColumn();
+$perDay = db()->query(
+    "SELECT DATE(claimed_at) AS d, COUNT(*) AS c FROM product_codes
+     WHERE status = 'claimed' AND claimed_at >= (CURDATE() - INTERVAL 6 DAY)
+     GROUP BY DATE(claimed_at)"
+)->fetchAll(PDO::FETCH_KEY_PAIR);
+$days = [];
+$base = new DateTimeImmutable($today);
+for ($i = 6; $i >= 0; $i--) {
+    $d = $base->modify("-$i day");
+    $days[] = ['label' => $d->format('D'), 'count' => (int)($perDay[$d->format('Y-m-d')] ?? 0)];
+}
+$maxDay = max(1, max(array_column($days, 'count')));
+$weekTotal = array_sum(array_column($days, 'count'));
+$chartSummary = implode(', ', array_map(fn($x) => $x['label'] . ' ' . $x['count'], $days));
+
 // Width of one segment of the code status bar, as a percentage with one decimal
 function share_pct(int $n, int $total): string {
     return $total > 0 ? number_format($n / $total * 100, 1, '.', '') : '0';
@@ -29,12 +48,15 @@ $pageTitle = 'Admin dashboard';
 require __DIR__ . '/../includes/header.php';
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <h1 class="h3 mb-0">Dashboard</h1>
+  <div>
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <p class="text-muted mb-0">How your rewards programme is doing.</p>
+  </div>
   <div class="d-flex flex-wrap gap-2">
-    <a class="btn btn-primary" href="<?= url('admin/generate.php') ?>">Generate codes</a>
-    <a class="btn btn-outline-secondary" href="<?= url('admin/customers.php') ?>">Customers</a>
-    <a class="btn btn-outline-secondary" href="<?= url('admin/rewards.php') ?>">Rewards</a>
-    <a class="btn btn-outline-secondary" href="<?= url('admin/monitor.php') ?>">Monitor</a>
+    <a class="btn btn-primary" href="<?= url('admin/generate.php') ?>"><?= ui_icon('package', 18) ?>Generate codes</a>
+    <a class="btn btn-outline-secondary" href="<?= url('admin/customers.php') ?>"><?= ui_icon('users', 18) ?>Customers</a>
+    <a class="btn btn-outline-secondary" href="<?= url('admin/rewards.php') ?>"><?= ui_icon('gift', 18) ?>Rewards</a>
+    <a class="btn btn-outline-secondary" href="<?= url('admin/monitor.php') ?>"><?= ui_icon('activity', 18) ?>Monitor</a>
   </div>
 </div>
 
@@ -50,7 +72,7 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-4">
   <div class="col-md-4">
     <div class="card h-100"><div class="card-body">
-      <h2 class="h6 text-muted mb-3">Customers</h2>
+      <div class="kpi-head"><span class="kpi-icon leaf"><?= ui_icon('users', 20) ?></span><h2>Customers</h2></div>
       <div class="figure-num"><?= (int)$s['customers'] ?></div>
       <div class="figure-label">registered customers</div>
       <div class="mt-3 small <?= (int)$s['blocked'] > 0 ? 'text-danger fw-semibold' : 'text-muted' ?>">
@@ -61,18 +83,16 @@ require __DIR__ . '/../includes/header.php';
 
   <div class="col-md-4">
     <div class="card h-100"><div class="card-body">
-      <h2 class="h6 text-muted mb-3">Points</h2>
+      <div class="kpi-head"><span class="kpi-icon tape"><?= ui_icon('star', 20) ?></span><h2>Points</h2></div>
       <div class="figure-num"><?= $inBalances ?></div>
       <div class="figure-label">points in customer balances</div>
-      <div class="mt-3 small text-muted">
-        <?= (int)$s['pts_earned'] ?> earned, <?= (int)$s['pts_redeemed'] ?> redeemed
-      </div>
+      <div class="mt-3 small text-muted"><?= (int)$s['pts_earned'] ?> earned, <?= (int)$s['pts_redeemed'] ?> redeemed</div>
     </div></div>
   </div>
 
   <div class="col-md-4">
     <div class="card h-100"><div class="card-body">
-      <h2 class="h6 text-muted mb-3">Redemptions</h2>
+      <div class="kpi-head"><span class="kpi-icon ink"><?= ui_icon('clock', 20) ?></span><h2>Redemptions</h2></div>
       <div class="figure-num"><?= (int)$s['pending'] ?></div>
       <div class="figure-label">waiting to be fulfilled</div>
       <div class="mt-3 small">
@@ -84,10 +104,10 @@ require __DIR__ . '/../includes/header.php';
     </div></div>
   </div>
 
-  <div class="col-12">
-    <div class="card"><div class="card-body">
+  <div class="col-lg-7">
+    <div class="card h-100"><div class="card-body">
       <div class="d-flex justify-content-between align-items-baseline mb-3">
-        <h2 class="h6 text-muted mb-0">Product codes</h2>
+        <h2 class="h6 mb-0">Product codes</h2>
         <span class="small text-muted"><?= $codesTotal ?> generated</span>
       </div>
       <div class="codebar" role="img"
@@ -101,6 +121,32 @@ require __DIR__ . '/../includes/header.php';
         <li><i class="seg-unused"></i>Unused <strong><?= (int)$s['codes_unused'] ?></strong></li>
         <li><i class="seg-void"></i>Void <strong><?= (int)$s['codes_void'] ?></strong></li>
       </ul>
+      <p class="small text-muted mt-3 mb-0">
+        <?php if ($codesTotal === 0): ?>
+          No codes yet. Generate a batch to start.
+        <?php else: ?>
+          <?= share_pct((int)$s['codes_claimed'], $codesTotal) ?>% of generated codes have been claimed.
+        <?php endif; ?>
+      </p>
+    </div></div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card h-100"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-baseline mb-3">
+        <h2 class="h6 mb-0">Claims, last 7 days</h2>
+        <span class="small text-muted"><?= $weekTotal ?> in total</span>
+      </div>
+      <div class="bars" role="img" aria-label="Claims per day: <?= e($chartSummary) ?>">
+        <?php foreach ($days as $d): ?>
+          <div class="bar-col">
+            <span class="bar-val"><?= $d['count'] > 0 ? $d['count'] : '' ?></span>
+            <span class="bar-track"><span class="bar<?= $d['count'] === 0 ? ' zero' : '' ?>"
+                  style="height: <?= $d['count'] > 0 ? round($d['count'] / $maxDay * 100) : 0 ?>%"></span></span>
+            <span class="bar-day"><?= e($d['label']) ?></span>
+          </div>
+        <?php endforeach; ?>
+      </div>
     </div></div>
   </div>
 </div>

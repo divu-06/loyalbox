@@ -187,3 +187,49 @@ a:hover { color: var(--leaf-deep); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ================= Pass 2: icons, rewards, KPI cards, charts ================= */
+
+/* ---------- Icons and activity rows ---------- */
+.ui-icon { flex-shrink: 0; vertical-align: -0.2em; }
+.btn .ui-icon { margin-right: 0.4rem; }
+.act-icon { width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.act-icon.earn { background: var(--leaf-tint); color: var(--leaf-deep); }
+.act-icon.redeem { background: var(--tape-tint); color: #7A5A00; }
+.act-text { flex: 1; min-width: 0; }
+.stat-chip .figure { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.02em; }
+
+/* ---------- Rewards ---------- */
+.reward {
+  height: 100%; display: flex; flex-direction: column; background: #fff;
+  border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.3rem 1.3rem;
+}
+.reward:not(.is-locked) { border-color: #BFE0CF; box-shadow: 0 12px 26px -18px rgba(27, 127, 83, 0.7); }
+.reward-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.reward-icon {
+  width: 46px; height: 46px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--tape); color: var(--ink);
+}
+.reward.is-locked .reward-icon { background: #E8ECF0; color: var(--muted); }
+.reward-cost { font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1; letter-spacing: -0.02em; }
+.reward-cost small { font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-left: 0.3rem; letter-spacing: 0; }
+.reward-name { font-size: 1.2rem; margin-bottom: 0.35rem; }
+.reward-desc { color: var(--muted); flex: 1; margin-bottom: 0.9rem; }
+.reward-foot { min-height: 1.8rem; margin-bottom: 0.4rem; }
+.reward .goal-bar { margin: 0.2rem 0 0.4rem; }
+
+/* ---------- Admin KPI cards and chart ---------- */
+.kpi-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.1rem; }
+.kpi-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.kpi-icon.leaf { background: var(--leaf-tint); color: var(--leaf-deep); }
+.kpi-icon.tape { background: var(--tape-tint); color: #7A5A00; }
+.kpi-icon.ink { background: #E8ECF0; color: var(--ink-soft); }
+.kpi-head h2 { margin: 0; font-size: 1rem; color: var(--muted); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+
+.bars { display: flex; align-items: stretch; gap: 0.6rem; height: 170px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.bar-val { font-size: 0.8rem; font-weight: 600; color: var(--muted); height: 1.2rem; }
+.bar-track { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.bar { display: block; width: 100%; max-width: 34px; min-height: 4px; border-radius: 8px 8px 3px 3px; background: var(--leaf); }
+.bar.zero { background: #D5DAE0; }
+.bar-day { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }

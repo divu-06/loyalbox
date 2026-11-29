@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/icons.php';
 $u = require_role('customer');
 $pdo = db();
 
@@ -92,7 +93,8 @@ require __DIR__ . '/../includes/header.php';
         <ul class="activity">
           <?php foreach ($recent as $r): ?>
             <li>
-              <div>
+              <span class="act-icon <?= $r['type'] === 'earn' ? 'earn' : 'redeem' ?>"><?= ui_icon($r['type'] === 'earn' ? 'arrow-up' : 'gift', 18) ?></span>
+              <div class="act-text">
                 <?= $r['type'] === 'earn'
                     ? 'Claimed ' . ($r['product_name'] ? e($r['product_name']) : 'a code')
                     : 'Redeemed ' . e($r['reward_name'] ?? 'a reward') ?>
