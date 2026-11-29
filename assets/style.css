@@ -1,23 +1,71 @@
 /* LoyalBox UI theme. Loaded after Bootstrap 5, so it overrides Bootstrap defaults.
    Palette: ink (charcoal), paper (cool grey), leaf (green), tape (packing-tape yellow), foil (silver). */
 
+
 :root {
-  --ink: #1E2229;
-  --ink-soft: #2B313B;
-  --paper: #F2F4F6;
-  --leaf: #1B7F53;
-  --leaf-deep: #146643;
-  --leaf-tint: #E4F3EC;
-  --tape: #F5B700;
-  --tape-tint: #FFF4CC;
-  --foil: #CDD3DB;
-  --line: #DCE1E7;
-  --muted: #5F6B7A;
-  --danger: #B3362B;
-  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
-  --font-code: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+    /* Main palette */
+    --ink: #292820;
+    --ink-soft: #454238;
+    --paper: #FFFBF2;
+    --leaf: #657B3B;
+    --leaf-deep: #4C612B;
+    --leaf-tint: #EDF0E3;
+
+    --tape: #C58A32;
+    --tape-tint: #F9EBD1;
+
+    --foil: #D9D0BF;
+    --line: #E8DFD0;
+    --muted: #756F63;
+    --danger: #A94438;
+
+    /* Extended theme */
+    --c-canvas: linear-gradient(160deg, #FFF2D9, #FFFBF2);
+    --c-canvas-high: #FFFBF2;
+    --c-surface: #FFFBF2;
+    --c-surface-hover: #F5EFE3;
+
+    --c-text: #292820;
+    --c-text-muted: #756F63;
+    --c-text-faint: #999082;
+
+    --c-btn-bg: linear-gradient(135deg, #3C3C3C, #0F0F0F);
+    --c-btn-text: #FFFFFF;
+    --c-btn-shadow: rgb(197 138 50 / 0.22);
+
+    --c-field-bg: #FAF6ED;
+    --c-field-border: #D9CCB8;
+
+    --c-border: #E8DFD0;
+    --c-border-strong: #D5B98F;
+
+    --c-accent: #C58A32;
+    --c-accent-strong: #A86E22;
+    --c-accent-text: #292820;
+
+    --c-secondary: #657B3B;
+    --c-secondary-border: rgb(101 123 59 / 0.5);
+    --c-secondary-solid: #DCE5C7;
+    --c-secondary-solid-text: #34451E;
+
+    --c-error: #A94438;
+
+    --c-switch-track: #E7DECE;
+    --c-switch-thumb: #FFFBF2;
+    --c-toggle-ring: #D9CCB8;
+
+    --c-process-hover: var(--c-accent);
+
+    /* Typography */
+    --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+
+    /* Use monospace only for codes and technical values */
+    --font-jetbrains: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+    --font-mono: var(--font-jetbrains);
+    --font-code: var(--font-jetbrains);
 }
+
 
 /* ---------- Base ---------- */
 body {
@@ -2655,4 +2703,1093 @@ a:hover { color: var(--leaf-deep); }
         padding-bottom: 8px;
         gap: 3px;
     }
+}
+
+
+/* =========================================
+   LOYALBOX WARM PREMIUM THEME
+========================================= */
+
+/* Main canvas */
+body {
+    background: linear-gradient(160deg, #FFF2D9 0%, #FFFBF2 65%);
+    background-attachment: fixed;
+    color: var(--ink);
+}
+
+/* Header */
+.site-header {
+    background: #FFFBF2;
+    border-bottom: 1px solid #E8DFD0;
+}
+
+.site-header .navbar-brand {
+    color: var(--ink) !important;
+}
+
+.site-header .nav-link {
+    color: #756F63;
+}
+
+.site-header .nav-link:hover {
+    color: #292820;
+    background: #F5EFE3;
+}
+
+.site-header .nav-link.active {
+    color: #292820;
+    background: #F5E9D2;
+    box-shadow: inset 0 -3px 0 #C58A32;
+}
+
+.site-header .user-area {
+    color: var(--ink);
+}
+
+.site-header .avatar {
+    background: #E8C98F;
+    color: #292820;
+}
+
+.site-header .btn-outline-light {
+    color: #292820;
+    border-color: #CFC3B0;
+}
+
+.site-header .btn-outline-light:hover {
+    background: #292820;
+    border-color: #292820;
+    color: #FFFFFF;
+}
+
+/* Content surfaces */
+.card,
+.ticket,
+.claim-card,
+.claim-step,
+.history-stat,
+.history-list-card,
+.customers-list-card,
+.customer-stat {
+    background: #FFFBF2;
+    border-color: #E8DFD0;
+}
+
+/* Cards get a gentle warm shadow */
+.card.shadow-sm,
+.ticket {
+    box-shadow: 0 8px 24px -18px rgb(75 58 30 / 0.25);
+}
+
+/* Tables */
+.table > thead th {
+    background: #F7F0E4;
+    color: #756F63;
+    border-color: #E8DFD0;
+}
+
+.table > tbody td {
+    border-color: #E8DFD0;
+}
+
+.table > tbody tr:hover {
+    background: #F8F1E5;
+}
+
+/* Form controls */
+.form-control,
+.form-select {
+    background-color: #FAF6ED;
+    border-color: #D9CCB8;
+    color: #292820;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #FFFBF2;
+    border-color: #C58A32;
+    box-shadow: 0 0 0 0.2rem rgb(197 138 50 / 0.15);
+}
+
+/* Primary buttons */
+.btn-primary {
+    --bs-btn-bg: #292820;
+    --bs-btn-border-color: #292820;
+    --bs-btn-hover-bg: #454238;
+    --bs-btn-hover-border-color: #454238;
+    --bs-btn-active-bg: #0F0F0F;
+    --bs-btn-active-border-color: #0F0F0F;
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-color: #FFFFFF;
+}
+
+/* Accent and secondary actions */
+.btn-warning {
+    --bs-btn-bg: #E8C98F;
+    --bs-btn-border-color: #E8C98F;
+    --bs-btn-color: #292820;
+    --bs-btn-hover-bg: #D8B574;
+    --bs-btn-hover-border-color: #D8B574;
+}
+
+.btn-outline-primary,
+.btn-outline-success {
+    --bs-btn-color: #657B3B;
+    --bs-btn-border-color: #657B3B;
+    --bs-btn-hover-bg: #657B3B;
+    --bs-btn-hover-border-color: #657B3B;
+}
+
+/* Shared footer — same colour as header */
+.site-footer {
+    margin-top: 28px;
+    background: #FFFBF2;
+    color: #292820;
+    border-top: 1px solid #E8DFD0;
+}
+
+.site-footer-accent {
+    display: none;
+}
+
+.site-footer-inner {
+    padding-top: 19px;
+    padding-bottom: 19px;
+}
+
+.site-footer-brand {
+    color: #292820;
+}
+
+.site-footer-logo {
+    background: #E8C98F;
+    color: #292820;
+}
+
+.site-footer-tagline {
+    color: #454238;
+}
+
+.site-footer-description,
+.site-footer-side-text {
+    color: #756F63;
+}
+
+.site-footer-side-label {
+    color: #A86E22;
+}
+
+.site-footer-bottom {
+    background: #F5EFE3;
+    border-top: 1px solid #E8DFD0;
+}
+
+.site-footer-bottom-inner,
+.site-footer-bottom-note {
+    color: #756F63;
+}
+
+/* Focus accessibility */
+:focus-visible {
+    outline-color: #C58A32;
+}
+
+@media (max-width: 575px) {
+    .site-footer {
+        margin-top: 22px;
+    }
+}
+
+
+/* =========================================================
+   LOYALBOX — FINAL WARM PREMIUM DESIGN SYSTEM
+   Header/footer: ivory | Canvas: soft neutral | Success: green
+   Accent: muted gold | Cards: clean white
+   Keep this section at the end of the stylesheet.
+========================================================= */
+
+:root {
+    /* Brand palette */
+    --ink: #292820;
+    --ink-soft: #454238;
+    --paper: #FFFBF2;
+    --canvas: #F3F2EE;
+    --surface: #FFFFFF;
+
+    /* Green is reserved for positive/success states */
+    --leaf: #657B3B;
+    --leaf-deep: #4C612B;
+    --leaf-tint: #EDF2E5;
+
+    /* Muted gold for brand accents and highlights */
+    --tape: #C58A32;
+    --tape-deep: #A86E22;
+    --tape-tint: #F7EBD5;
+
+    /* Neutral UI */
+    --foil: #D9D0BF;
+    --line: #E5E0D5;
+    --line-strong: #D5CBB9;
+    --muted: #777267;
+    --muted-soft: #9B9589;
+    --danger: #A94438;
+
+    /* Shared component tokens */
+    --c-canvas: #F3F2EE;
+    --c-canvas-high: #FFFBF2;
+    --c-surface: #FFFFFF;
+    --c-surface-hover: #F8F6F1;
+    --c-text: #292820;
+    --c-text-muted: #777267;
+    --c-text-faint: #9B9589;
+    --c-border: #E5E0D5;
+    --c-border-strong: #D5CBB9;
+    --c-accent: #C58A32;
+    --c-accent-strong: #A86E22;
+    --c-accent-text: #292820;
+    --c-secondary: #657B3B;
+    --c-secondary-border: rgb(101 123 59 / 50%);
+    --c-secondary-solid: #EDF2E5;
+    --c-secondary-solid-text: #4C612B;
+    --c-error: #A94438;
+    --c-btn-bg: #292820;
+    --c-btn-text: #FFFFFF;
+    --c-btn-shadow: rgb(197 138 50 / 22%);
+    --c-field-bg: #FFFFFF;
+    --c-field-border: #D9D2C6;
+    --c-switch-track: #E7E2D8;
+    --c-switch-thumb: #FFFFFF;
+    --c-toggle-ring: #D5CBB9;
+    --c-process-hover: var(--c-accent);
+
+    /* Typography */
+    --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+    --font-jetbrains: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --font-mono: var(--font-jetbrains);
+    --font-code: var(--font-jetbrains);
+
+    /* Shape and elevation */
+    --radius-card: 18px;
+    --radius-control: 10px;
+    --shadow-card: 0 4px 18px rgb(41 40 32 / 4.5%);
+}
+
+/* ---------- Page canvas and typography ---------- */
+html {
+    background: var(--paper);
+}
+
+body {
+    background: var(--canvas) !important;
+    background-image: none !important;
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+}
+
+main,
+main.page {
+    background: transparent !important;
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink);
+}
+
+p, .form-text, small {
+    color: inherit;
+}
+
+.text-muted,
+.text-secondary {
+    color: var(--muted) !important;
+}
+
+a {
+    color: var(--leaf-deep);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--tape-deep);
+}
+
+:focus-visible {
+    outline: 3px solid var(--tape);
+    outline-offset: 3px;
+}
+
+/* ---------- Shared header ---------- */
+.site-header {
+    background: #FFFBF2 !important;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgb(41 40 32 / 2%);
+}
+
+.site-header .navbar {
+    background: transparent;
+}
+
+.site-header .navbar-brand {
+    color: var(--ink) !important;
+}
+
+.site-header .nav-link {
+    color: var(--muted);
+    border-radius: 9px;
+    transition: color .18s ease, background .18s ease;
+}
+
+.site-header .nav-link:hover {
+    color: var(--ink);
+    background: #F4EFE5;
+}
+
+.site-header .nav-link.active {
+    color: var(--ink);
+    background: #F4E9D5;
+    box-shadow: inset 0 -3px 0 var(--tape);
+}
+
+.site-header .user-area {
+    color: var(--ink);
+}
+
+.site-header .avatar {
+    background: #E8C98F;
+    color: var(--ink);
+}
+
+.site-header .btn-outline-light {
+    color: var(--ink);
+    border-color: #CFC3B0;
+}
+
+.site-header .btn-outline-light:hover {
+    color: #FFFFFF;
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+/* ---------- Main content surfaces ---------- */
+.card,
+.ticket,
+.claim-card,
+.claim-step,
+.history-stat,
+.history-list-card,
+.customers-list-card,
+.customer-stat,
+.reward-stat-card,
+.reward-panel,
+.reward-item,
+.codes-stat-card,
+.codes-panel,
+.monitor-stat-card,
+.monitor-panel {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+.card,
+.ticket,
+.claim-card,
+.history-list-card,
+.customers-list-card,
+.reward-panel,
+.codes-panel,
+.monitor-panel {
+    box-shadow: var(--shadow-card);
+}
+
+.card.shadow-sm {
+    box-shadow: var(--shadow-card) !important;
+}
+
+.ticket {
+    background: var(--surface);
+}
+
+.ticket-tear::before,
+.ticket-tear::after {
+    background: var(--canvas);
+}
+
+.history-stat,
+.customer-stat,
+.reward-stat-card,
+.codes-stat-card,
+.monitor-stat-card {
+    box-shadow: 0 2px 12px rgb(41 40 32 / 3.5%);
+}
+
+/* ---------- Tables ---------- */
+.table {
+    --bs-table-color: var(--ink);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--line);
+}
+
+.table > thead th,
+.customers-table > thead th,
+.codes-table thead th,
+.monitor-table th {
+    background: #F6F3EC;
+    color: var(--muted);
+    border-color: var(--line);
+}
+
+.table > tbody td,
+.customers-table > tbody td,
+.codes-table tbody td,
+.monitor-table td {
+    border-color: var(--line);
+}
+
+.table > tbody tr:hover,
+.customers-table > tbody tr:hover,
+.codes-table tbody tr:hover,
+.monitor-table tbody tr:hover {
+    background: #FAF8F3;
+}
+
+/* ---------- Forms ---------- */
+.form-control,
+.form-select {
+    color: var(--ink);
+    background-color: var(--surface);
+    border-color: var(--line-strong);
+    border-radius: var(--radius-control);
+}
+
+.form-control::placeholder {
+    color: var(--muted-soft);
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--ink);
+    background-color: #FFFFFF;
+    border-color: var(--tape);
+    box-shadow: 0 0 0 .2rem rgb(197 138 50 / 15%);
+}
+
+.form-check-input:checked {
+    background-color: var(--leaf);
+    border-color: var(--leaf);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border-radius: var(--radius-control);
+    font-weight: 650;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--ink);
+    --bs-btn-border-color: var(--ink);
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-bg: #454238;
+    --bs-btn-hover-border-color: #454238;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-bg: #171711;
+    --bs-btn-active-border-color: #171711;
+}
+
+.btn-success,
+.btn-outline-success {
+    --bs-btn-bg: var(--leaf);
+    --bs-btn-border-color: var(--leaf);
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--leaf-deep);
+    --bs-btn-hover-border-color: var(--leaf-deep);
+    --bs-btn-hover-color: #FFFFFF;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--leaf-deep);
+    --bs-btn-border-color: var(--leaf);
+    --bs-btn-hover-bg: var(--leaf);
+    --bs-btn-hover-border-color: var(--leaf);
+    --bs-btn-hover-color: #FFFFFF;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--ink-soft);
+    --bs-btn-border-color: #CFC8BC;
+    --bs-btn-hover-bg: var(--ink);
+    --bs-btn-hover-border-color: var(--ink);
+    --bs-btn-hover-color: #FFFFFF;
+}
+
+.btn-warning {
+    --bs-btn-bg: #E8C98F;
+    --bs-btn-border-color: #E8C98F;
+    --bs-btn-color: var(--ink);
+    --bs-btn-hover-bg: #D8B574;
+    --bs-btn-hover-border-color: #D8B574;
+    --bs-btn-hover-color: var(--ink);
+}
+
+/* ---------- Badges and alerts ---------- */
+.badge {
+    font-weight: 650;
+}
+
+.text-bg-success {
+    background: var(--leaf-tint) !important;
+    color: var(--leaf-deep) !important;
+}
+
+.text-bg-warning {
+    background: var(--tape-tint) !important;
+    color: #79551C !important;
+}
+
+.text-bg-danger {
+    background: #FBE9E6 !important;
+    color: var(--danger) !important;
+}
+
+.alert-success {
+    color: #385326;
+    background: var(--leaf-tint);
+    border-color: #D5E2C8;
+}
+
+.alert-warning {
+    color: #79551C;
+    background: var(--tape-tint);
+    border-color: #EBD9B8;
+}
+
+.alert-danger {
+    color: #8C3028;
+    background: #FBE9E6;
+    border-color: #EECBC5;
+}
+
+/* ---------- Customer success states: keep green ---------- */
+.ticket .goal-bar,
+.goal-bar {
+    background: #E8E9E4;
+}
+
+.goal-bar > span,
+.bar,
+.seg-claimed {
+    background: var(--leaf);
+}
+
+.activity .pts.plus,
+.customer-earned,
+.monitor-points,
+.monitor-completed,
+.history-back-link {
+    color: var(--leaf-deep);
+}
+
+.act-icon.earn,
+.claim-step > span,
+.claim-assurance span,
+.history-stat-icon.earned-icon,
+.history-empty-icon,
+.customers-total-dot {
+    background: var(--leaf-tint);
+    color: var(--leaf-deep);
+}
+
+/* ---------- Muted gold highlights ---------- */
+.reward-icon,
+.reward-item-symbol,
+.codes-heading-icon,
+.codes-stat-icon,
+.codes-create-symbol,
+.rewards-heading-icon,
+.reward-stat-icon,
+.customer-stat-icon.icon-tape {
+    background: var(--tape-tint);
+    color: #79551C;
+}
+
+.rewards-eyebrow,
+.reward-section-label,
+.codes-eyebrow,
+.codes-section-label,
+.codes-batch-id,
+.codes-points,
+.reward-history-note > span {
+    color: var(--tape-deep);
+}
+
+/* ---------- Admin monitoring ---------- */
+.monitor-heading-icon {
+    background: var(--tape-tint);
+    color: var(--tape-deep);
+}
+
+.monitor-alert-panel {
+    border-color: #EBD9B8;
+}
+
+.monitor-thresholds {
+    background: #FAF6ED;
+    border-color: #EBD9B8;
+    color: #806A45;
+}
+
+.monitor-table th {
+    background: #F6F3EC;
+}
+
+.monitor-record-count {
+    background: #F1EFE9;
+    color: var(--muted);
+}
+
+/* ---------- Shared footer ---------- */
+.site-footer {
+    flex-shrink: 0;
+    margin-top: 28px;
+    padding: 0;
+    background: #FFFBF2 !important;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+}
+
+.site-footer-inner {
+    padding-top: 19px;
+    padding-bottom: 19px;
+}
+
+.site-footer-brand {
+    color: var(--ink);
+}
+
+.site-footer-logo {
+    background: #E8C98F;
+    color: var(--ink);
+}
+
+.site-footer-tagline {
+    color: var(--ink-soft);
+}
+
+.site-footer-description,
+.site-footer-side-text {
+    color: var(--muted);
+}
+
+.site-footer-side-label {
+    color: var(--tape-deep);
+}
+
+.site-footer-bottom {
+    background: #F5F0E6;
+    border-top: 1px solid var(--line);
+}
+
+.site-footer-bottom-inner,
+.site-footer-bottom-note {
+    color: var(--muted);
+}
+
+/* ---------- Responsive consistency ---------- */
+@media (max-width: 767px) {
+    main.page {
+        padding-top: 1.5rem;
+        padding-bottom: 2.25rem;
+    }
+
+    .site-footer-inner {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 575px) {
+    .site-footer {
+        margin-top: 22px;
+    }
+
+    .site-footer-inner {
+        padding-top: 18px;
+        padding-bottom: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =========================================================
+   LOYALBOX — BLUE, PEACH & IVORY PALETTE
+   Header/footer: #F4F0E2 | Main canvas: #F1F5F9
+   Positive points: green | Negative points: red
+   This final section intentionally overrides older theme rules.
+========================================================= */
+
+:root {
+    --ink: #263746;
+    --ink-soft: #435565;
+    --paper: #F4F0E2;
+    --canvas: #F1F5F9;
+    --surface: #FFFFFF;
+
+    /* Main brand blues */
+    --blue: #619DC6;
+    --blue-deep: #397DAA;
+    --blue-soft: #A6C8E2;
+    --blue-tint: #E8F1F8;
+
+    /* Warm supporting accent */
+    --peach: #F4BAA3;
+    --peach-deep: #B9684D;
+    --peach-tint: #FCEDE7;
+
+    /* Keep transaction meanings unmistakable */
+    --positive: #218653;
+    --positive-deep: #176B40;
+    --positive-tint: #E7F5EC;
+    --negative: #C43D3D;
+    --negative-deep: #A52D2D;
+    --negative-tint: #FCEAEA;
+
+    --leaf: var(--positive);
+    --leaf-deep: var(--positive-deep);
+    --leaf-tint: var(--positive-tint);
+    --tape: var(--blue);
+    --tape-deep: var(--blue-deep);
+    --tape-tint: var(--blue-tint);
+
+    --foil: #D7E3EC;
+    --line: #DCE5EC;
+    --line-strong: #B8CBD9;
+    --muted: #647786;
+    --muted-soft: #8495A2;
+    --danger: var(--negative);
+
+    --c-canvas: #F1F5F9;
+    --c-canvas-high: #F4F0E2;
+    --c-surface: #FFFFFF;
+    --c-surface-hover: #F3F7FA;
+    --c-text: #263746;
+    --c-text-muted: #647786;
+    --c-text-faint: #8495A2;
+    --c-border: #DCE5EC;
+    --c-border-strong: #B8CBD9;
+    --c-accent: #619DC6;
+    --c-accent-strong: #397DAA;
+    --c-accent-text: #18384F;
+    --c-secondary: #218653;
+    --c-secondary-border: rgb(33 134 83 / 50%);
+    --c-secondary-solid: #E7F5EC;
+    --c-secondary-solid-text: #176B40;
+    --c-error: #C43D3D;
+    --c-btn-bg: #397DAA;
+    --c-btn-text: #FFFFFF;
+    --c-btn-shadow: rgb(97 157 198 / 25%);
+    --c-field-bg: #FFFFFF;
+    --c-field-border: #B8CBD9;
+    --c-switch-track: #DCE5EC;
+    --c-switch-thumb: #FFFFFF;
+    --c-toggle-ring: #B8CBD9;
+
+    --shadow-card: 0 5px 20px rgb(38 55 70 / 6%);
+}
+
+/* Main page background */
+html,
+body {
+    background: #F1F5F9 !important;
+    background-image: none !important;
+    color: #263746;
+}
+
+main,
+main.page {
+    background: transparent !important;
+}
+
+/* Shared header and footer must use the same ivory */
+.site-header,
+.site-header .navbar,
+.site-footer,
+.site-footer-bottom {
+    background: #F4F0E2 !important;
+    color: #263746 !important;
+}
+
+.site-header {
+    border-bottom: 1px solid #E2DDCE;
+    box-shadow: 0 2px 10px rgb(38 55 70 / 3%);
+}
+
+.site-header .navbar-brand,
+.site-header .user-area,
+.site-header .nav-link.active {
+    color: #263746 !important;
+}
+
+.site-header .nav-link {
+    color: #647786;
+}
+
+.site-header .nav-link:hover {
+    color: #263746;
+    background: #E8E4D7;
+}
+
+.site-header .nav-link.active {
+    background: #E5EEF5;
+    box-shadow: inset 0 -3px 0 #619DC6;
+}
+
+.site-header .avatar,
+.site-footer-logo {
+    background: #A6C8E2;
+    color: #18384F;
+}
+
+.site-header .btn-outline-light {
+    color: #397DAA;
+    border-color: #8DB6D2;
+}
+
+.site-header .btn-outline-light:hover {
+    background: #397DAA;
+    border-color: #397DAA;
+    color: #FFFFFF;
+}
+
+.site-footer {
+    border-top: 1px solid #E2DDCE;
+}
+
+.site-footer-brand,
+.site-footer-tagline {
+    color: #263746;
+}
+
+.site-footer-description,
+.site-footer-side-text,
+.site-footer-bottom-inner,
+.site-footer-bottom-note {
+    color: #647786;
+}
+
+.site-footer-side-label {
+    color: #397DAA;
+}
+
+.site-footer-bottom {
+    border-top: 1px solid #E2DDCE;
+}
+
+/* White content surfaces */
+.card,
+.ticket,
+.claim-card,
+.claim-step,
+.history-stat,
+.history-list-card,
+.customers-list-card,
+.customer-stat,
+.reward-stat-card,
+.reward-panel,
+.reward-item,
+.codes-stat-card,
+.codes-panel,
+.monitor-stat-card,
+.monitor-panel {
+    background: #FFFFFF;
+    border-color: #DCE5EC;
+    color: #263746;
+}
+
+.card,
+.ticket,
+.claim-card,
+.history-list-card,
+.customers-list-card,
+.reward-panel,
+.codes-panel,
+.monitor-panel {
+    box-shadow: var(--shadow-card);
+}
+
+.ticket-tear::before,
+.ticket-tear::after {
+    background: #F1F5F9;
+}
+
+/* Blue primary actions; keep semantic success/danger buttons */
+.btn-primary {
+    --bs-btn-bg: #397DAA;
+    --bs-btn-border-color: #397DAA;
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-bg: #2E6D98;
+    --bs-btn-hover-border-color: #2E6D98;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-bg: #285F85;
+    --bs-btn-active-border-color: #285F85;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #397DAA;
+    --bs-btn-border-color: #619DC6;
+    --bs-btn-hover-bg: #397DAA;
+    --bs-btn-hover-border-color: #397DAA;
+    --bs-btn-hover-color: #FFFFFF;
+}
+
+.btn-warning {
+    --bs-btn-bg: #F4BAA3;
+    --bs-btn-border-color: #F4BAA3;
+    --bs-btn-color: #583426;
+    --bs-btn-hover-bg: #ECA98F;
+    --bs-btn-hover-border-color: #ECA98F;
+    --bs-btn-hover-color: #583426;
+}
+
+/* Blue highlight surfaces and peach supporting accents */
+.reward-icon,
+.reward-item-symbol,
+.codes-heading-icon,
+.codes-stat-icon,
+.codes-create-symbol,
+.rewards-heading-icon,
+.reward-stat-icon,
+.customer-stat-icon.icon-tape,
+.monitor-heading-icon {
+    background: #E8F1F8;
+    color: #397DAA;
+}
+
+.rewards-eyebrow,
+.reward-section-label,
+.codes-eyebrow,
+.codes-section-label,
+.codes-batch-id,
+.codes-points,
+.reward-history-note > span {
+    color: #397DAA;
+}
+
+/* Peach is decorative, not used for success/error meaning */
+.reward-item:nth-child(3n) .reward-item-symbol,
+.reward-stat-icon,
+.claim-assurance {
+    border-color: #F4BAA3;
+}
+
+/* Forms and focus */
+.form-control,
+.form-select {
+    color: #263746;
+    background-color: #FFFFFF;
+    border-color: #B8CBD9;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: #263746;
+    background-color: #FFFFFF;
+    border-color: #619DC6;
+    box-shadow: 0 0 0 .2rem rgb(97 157 198 / 20%);
+}
+
+:focus-visible {
+    outline-color: #397DAA;
+}
+
+/* Table surfaces */
+.table > thead th,
+.customers-table > thead th,
+.codes-table > thead th,
+.monitor-table > thead th {
+    background: #EAF2F8;
+    color: #435565;
+    border-color: #DCE5EC;
+}
+
+.table > tbody td,
+.customers-table > tbody td,
+.codes-table > tbody td,
+.monitor-table > tbody td {
+    border-color: #E5EBF0;
+}
+
+.table > tbody tr:hover,
+.customers-table > tbody tr:hover,
+.codes-table tbody tr:hover,
+.monitor-table tbody tr:hover {
+    background: #F3F7FA;
+}
+
+/* Point transactions: plus stays green, minus stays red */
+.activity .pts.plus,
+.customer-earned,
+.monitor-points,
+.monitor-completed,
+.history-back-link {
+    color: #218653 !important;
+}
+
+.activity .pts.minus,
+.customer-redeemed,
+.redeemed-points,
+.history-stat-icon.redeemed-icon {
+    color: #C43D3D !important;
+}
+
+.act-icon.earn,
+.history-stat-icon.earned-icon,
+.claim-step > span,
+.claim-assurance span,
+.history-empty-icon,
+.customers-total-dot {
+    background: #E7F5EC;
+    color: #176B40;
+}
+
+.act-icon.redeem,
+.history-stat-icon.redeemed-icon {
+    background: #FCEAEA;
+    color: #A52D2D !important;
+}
+
+/* Preserve explicit semantic status colours */
+.text-success,
+.badge.bg-success,
+.text-bg-success {
+    color: #176B40 !important;
+}
+
+.text-danger,
+.badge.bg-danger,
+.text-bg-danger {
+    color: #A52D2D !important;
+}
+
+.alert-success {
+    color: #176B40;
+    background: #E7F5EC;
+    border-color: #C6E7D2;
+}
+
+.alert-danger {
+    color: #A52D2D;
+    background: #FCEAEA;
+    border-color: #F2CACA;
 }
