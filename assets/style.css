@@ -2521,3 +2521,138 @@ a:hover { color: var(--leaf-deep); }
         font-size: 10px;
     }
 }
+
+/* =========================================
+   LOYALBOX COMPACT SHARED FOOTER
+========================================= */
+
+.site-footer {
+    margin-top: 28px;
+    background: #20252e;
+    color: #ffffff;
+    border-top: 3px solid #ffc629;
+}
+
+.site-footer-accent {
+    display: none;
+}
+
+.site-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.site-footer-main {
+    max-width: 500px;
+}
+
+.site-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.site-footer-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #ffc629;
+    color: #202630;
+    font-size: 15px;
+}
+
+.site-footer-tagline {
+    margin: 8px 0 3px;
+    color: #e0e4eb;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.site-footer-description {
+    margin: 0;
+    color: #aab3c1;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.site-footer-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    text-align: right;
+}
+
+.site-footer-side-label {
+    color: #ffc629;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.site-footer-side-text {
+    color: #aab3c1;
+    font-size: 11px;
+}
+
+.site-footer-bottom {
+    background: #1b2028;
+    border-top: 1px solid #343b46;
+}
+
+.site-footer-bottom-inner {
+    min-height: 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #8994a4;
+    font-size: 9px;
+}
+
+.site-footer-bottom-note {
+    color: #8994a4;
+}
+
+/* Mobile */
+@media (max-width: 575px) {
+    .site-footer {
+        margin-top: 22px;
+    }
+
+    .site-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding-top: 18px;
+        padding-bottom: 17px;
+    }
+
+    .site-footer-brand {
+        font-size: 17px;
+    }
+
+    .site-footer-side {
+        display: none;
+    }
+
+    .site-footer-bottom-inner {
+        min-height: 42px;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        gap: 3px;
+    }
+}
