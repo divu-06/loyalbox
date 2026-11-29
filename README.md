@@ -161,3 +161,23 @@ loyalbox/
 - Admin actions (blocking, reward edits) are not written to an audit log
 - Runs over plain HTTP locally; use HTTPS in production (the session cookie becomes `Secure` automatically)
 - Bootstrap loads from a CDN, so the machine needs internet access
+
+## Screenshots
+
+### Customer
+
+![Customer Dashboard](screenshots/02-customer-dashboard.png)
+
+![Claim Product Code](screenshots/03-claim-product-code.png)
+
+![Rewards](screenshots/04-rewards.png)
+
+### Admin
+
+![Admin Dashboard](screenshots/06-admin-dashboard.png)
+
+![Manage Customers](screenshots/07-admin-customers.png)
+
+![Manage Rewards](screenshots/08-admin-rewards.png)
+
+![Code Batches](screenshots/09-admin-code-batches.png)
